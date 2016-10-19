@@ -10,6 +10,7 @@ There are no special requirements for shared memory. It is insecure by design. N
 
 * Rework OP-TEE MMU subsystem so we can map and unmap pages in runtime
 * Implement new tee_shm_pool in linux driver. It will use plain `kmalloc`/`kfree` instead of `gen_pool`
+* Rework RPC API so we can provide list of physical pages on `OPTEE_MSG_RPC_CMD_SHM_ALLOC`
 * Get rid of static SHM buffers in OP-TEE platform files
 
 At this moment OP-TEE have only `core_mmu_add_mapping` function which maps physically continuous region of memory. It uses static array to store mappings, so amount of such mappings is very limited. Also, there are no `core_mmu_remove_mapping` so we can't remove mappings. Additionally, there can be cases when memory region is not physically continuous. We need to implement something like kernel's `vmalloc`. 
